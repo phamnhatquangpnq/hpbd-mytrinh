@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Happy Birthday Mỹ Trinh 🎂</title>
+  <meta name="description" content="Chúc mừng sinh nhật Từ Thị Mỹ Trinh — 06.12">
+  <meta name="theme-color" content="#0b0618">
+  <meta property="og:title" content="Happy Birthday Mỹ Trinh 🎂">
+  <meta property="og:description" content="Có một món quà nhỏ dành cho em…">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎂</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;600;700&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+
+  <!-- Nền -->
+  <div class="bg" aria-hidden="true"></div>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <!-- Màn mở đầu -->
+  <div class="intro" id="intro">
+    <div class="intro-ring" aria-hidden="true"></div>
+    <p class="intro-kicker">Hôm nay là một ngày đặc biệt…</p>
+    <h1 class="intro-title">Có một món quà<br>dành cho <span class="gold-text">em</span></h1>
+    <div class="btn-wrap">
+      <button class="btn-magic" id="startBtn" type="button"><span>Chạm để mở quà</span></button>
+    </div>
+    <p class="intro-hint">🔊 Bật âm thanh để trọn vẹn nhé</p>
+  </div>
+
+  <!-- Nút nhạc -->
+  <button class="music-btn" id="musicBtn" type="button" aria-label="Bật/tắt nhạc">
+    <span class="vinyl" aria-hidden="true"></span>
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+  </button>
+  <audio id="bgm" preload="auto" playsinline></audio>
+
+  <main>
+    <!-- HERO -->
+    <header class="hero" id="hero">
+      <div class="balloons" id="balloons" aria-hidden="true">
+        <span class="balloon b1"></span><span class="balloon b2"></span><span class="balloon b3"></span>
+        <span class="balloon b4"></span><span class="balloon b5"></span><span class="balloon b6"></span>
+        <span class="balloon b7"></span>
+      </div>
+      <div class="hero-inner" id="heroInner">
+        <p class="hero-kicker">06 · 12 · 2026</p>
+        <h2 class="hero-title">
+          <span class="line l1">Happy</span>
+          <span class="line l2 gold-text">Birthday</span>
+        </h2>
+        <p class="hero-name" id="heroName">Từ Thị Mỹ Trinh</p>
+        <p class="hero-sub">Chúc mừng sinh nhật tuổi 20 ✦</p>
+      </div>
+      <a class="scroll-hint" href="#age" aria-label="Lướt xuống">
+        <span class="mouse"><i></i></span>
+        <small>Lướt xuống</small>
+      </a>
+    </header>
+
+    <!-- Ribbon -->
+    <div class="ribbon" aria-hidden="true">
+      <div class="ribbon-track">
+        <span>HAPPY BIRTHDAY ✦ MỸ TRINH ✦ 06.12 ✦ TUỔI 20 RỰC RỠ ✦ HAPPY BIRTHDAY ✦ MỸ TRINH ✦ 06.12 ✦ TUỔI 20 RỰC RỠ ✦&nbsp;</span>
+        <span>HAPPY BIRTHDAY ✦ MỸ TRINH ✦ 06.12 ✦ TUỔI 20 RỰC RỠ ✦ HAPPY BIRTHDAY ✦ MỸ TRINH ✦ 06.12 ✦ TUỔI 20 RỰC RỠ ✦&nbsp;</span>
+      </div>
+    </div>
+
+    <!-- TUỔI -->
+    <section class="section age" id="age">
+      <p class="eyebrow reveal">Một cột mốc thật đẹp</p>
+      <div class="age-number reveal zoom" style="--d:.15s">
+        <span class="gold-text count" data-to="20">0</span>
+      </div>
+      <p class="age-label reveal" style="--d:.3s">tuổi — thanh xuân rực rỡ nhất</p>
+      <div class="stats">
+        <div class="stat glass reveal" style="--d:.1s">
+          <b class="count" data-live="days">0</b><span>ngày em có mặt trên đời</span>
+        </div>
+        <div class="stat glass reveal" style="--d:.25s">
+          <b class="count" data-live="weeks">0</b><span>tuần rực rỡ</span>
+        </div>
+        <div class="stat glass reveal" style="--d:.4s">
+          <b class="count" data-live="hours">0</b><span>giờ đã trôi qua</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- BÁNH KEM -->
+    <section class="section cake-section" id="cakeSection">
+      <p class="eyebrow reveal">Ước một điều thật đẹp</p>
+      <h3 class="section-title reveal" style="--d:.1s">Nhắm mắt lại… <span class="script pink">rồi thổi nến nhé</span></h3>
+      <div class="cake-wrap reveal zoom" style="--d:.25s">
+        <div class="cake" id="cake">
+          <div class="candles">
+            <div class="candle"><span class="flame"></span><span class="smoke"></span><b>2</b></div>
+            <div class="candle"><span class="flame"></span><span class="smoke"></span><b>0</b></div>
+          </div>
+          <div class="tier t3"></div>
+          <div class="tier t2"></div>
+          <div class="tier t1"></div>
+          <div class="plate"></div>
+        </div>
+      </div>
+      <p class="cake-msg" id="cakeMsg" aria-live="polite">&nbsp;</p>
+      <div class="btn-wrap reveal" style="--d:.35s">
+        <button class="btn-magic btn-pink" id="blowBtn" type="button"><span>🌬️ Thổi nến</span></button>
+      </div>
+    </section>
+
+    <!-- LỜI CHÚC NHỎ -->
+    <section class="section wishes" id="wishes">
+      <p class="eyebrow reveal">Tuổi 20, chúc em</p>
+      <h3 class="section-title reveal" style="--d:.1s">Thật nhiều <span class="script gold-text">điều tuyệt vời</span></h3>
+      <div class="wish-grid">
+        <article class="wish glass reveal left" style="--d:.05s">
+          <div class="wish-ico"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.6-4.6-9.5-9.3C1.1 7.8 3.2 4.5 6.6 4.5c2 0 3.5 1.1 5.4 3.1 1.9-2 3.4-3.1 5.4-3.1 3.4 0 5.5 3.3 4.1 6.7-1.9 4.7-9.5 9.3-9.5 9.3z"/></svg></div>
+          <h4>Sức khỏe</h4>
+          <p>Luôn khỏe mạnh, ăn ngon ngủ kỹ, năng lượng tràn đầy mỗi sáng thức dậy.</p>
+        </article>
+        <article class="wish glass reveal right" style="--d:.15s">
+          <div class="wish-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14.2c1 1.5 2.4 2.3 4 2.3s3-.8 4-2.3M9 9.5h.01M15 9.5h.01"/></svg></div>
+          <h4>Niềm vui</h4>
+          <p>Nụ cười lúc nào cũng thường trực, chuyện buồn đến rồi đi thật nhanh.</p>
+        </article>
+        <article class="wish glass reveal left" style="--d:.25s">
+          <div class="wish-ico"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg></div>
+          <h4>Thành công</h4>
+          <p>Mọi dự định đều suôn sẻ, cố gắng nào cũng được đền đáp xứng đáng.</p>
+        </article>
+        <article class="wish glass reveal right" style="--d:.35s">
+          <div class="wish-ico"><svg viewBox="0 0 24 24"><path d="M4.5 19.5C4.5 10.8 10.4 4.5 19.5 4.5c0 9.1-6.3 15-15 15zM4.5 19.5l8-8"/></svg></div>
+          <h4>Bình an</h4>
+          <p>Đi đâu cũng gặp người tốt, về đâu cũng có nơi để thương.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- BÍ MẬT -->
+    <section class="section secret" id="secret">
+      <p class="eyebrow reveal">Còn một điều nữa…</p>
+      <h3 class="section-title reveal" style="--d:.1s">Bí mật <span class="script gold-text">dành riêng cho em</span></h3>
+      <div class="gift reveal zoom" id="gift" style="--d:.2s">
+        <div class="gift-rays" aria-hidden="true"></div>
+        <div class="gift-lid"><span class="bow l"></span><span class="bow r"></span><span class="knot"></span></div>
+        <div class="gift-box"></div>
+      </div>
+      <div class="btn-wrap reveal" style="--d:.3s">
+        <button class="btn-magic" id="openSecret" type="button"><span>✨ Mở bí mật</span></button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p class="script">Happy Birthday, Mỹ Trinh</p>
+      <small>06 · 12 · 2006 — 06 · 12 · 2026</small>
+    </footer>
+  </main>
+
+  <!-- Lá thư -->
+  <div class="letter-overlay" id="letterOverlay" role="dialog" aria-modal="true" aria-labelledby="letterTitle">
+    <div class="letter" id="letter">
+      <button class="letter-close" id="letterClose" type="button" aria-label="Đóng">×</button>
+      <div class="seal" aria-hidden="true">♥</div>
+      <h3 class="letter-title" id="letterTitle"></h3>
+      <div class="letter-body" id="letterBody"></div>
+      <button class="letter-skip" id="letterSkip" type="button">Hiện toàn bộ ›</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
